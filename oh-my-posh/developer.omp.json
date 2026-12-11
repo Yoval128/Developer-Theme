@@ -1,0 +1,53 @@
+
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#38BDF8",
+          "template": "  {{ .Path }} ",
+          "options": {
+            "style": "folder"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#A78BFA",
+          "template": " {{ .HEAD }}{{ if .Working.Changed }} <#FBBF24>●</>{{ end }} ",
+          "options": {
+            "branch_icon": "",
+            "fetch_status": true
+          }
+        },
+        {
+          "type": "project",
+          "style": "plain",
+          "foreground": "#4ADE80",
+          "template": "{{ if .Error }}<#F87171>⚠ {{ .Error }}</>{{ else }}{{ if eq .Type \"node\" }}{{ else if eq .Type \"python\" }}{{ else if eq .Type \"php\" }}{{ else if eq .Type \"dotnet\" }}󰪮{{ else if eq .Type \"cargo\" }}{{ else if eq .Type \"dart\" }}{{ else if eq .Type \"deno\" }}🦕{{ else if eq .Type \"julia\" }}{{ else }}{{ end }} {{ if .Version }}{{ .Version }}{{ else }}{{ .Name }}{{ end }}{{ if .Target }} · {{ .Target }}{{ end }}{{ end }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#4ADE80",
+          "template": "❯ "
+        }
+      ]
+    }
+  ]
+}
